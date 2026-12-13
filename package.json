@@ -1,0 +1,10 @@
+{
+  "name": "genshin-wish-sim",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Фан-симулятор молитв Genshin Impact (не связан с HoYoverse)",
+  "scripts": {
+    "dev": "node server.js",
+    "start": "node server.js"
+  }
+}
