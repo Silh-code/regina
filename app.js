@@ -1850,7 +1850,7 @@ async function boot() {
       else seedDefaults();
     }
     if (!S.data.users.some(u => u.id === 'admin')) {
-      const a = freshUser('admin', '725567', 'admin');
+      const a = freshUser('admin', 'admin', 'admin');
       a.currencies = { primogems: 64000, crystals: 8080, fates: 40 };
       DB.upsert('users', a);
     }
