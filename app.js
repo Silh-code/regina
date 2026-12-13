@@ -889,8 +889,8 @@ function navBtn(page, label, dot) {
 }
 const footerHTML = () =>
   '<footer class="foot"><div class="foot-els">' + ['pyro', 'hydro', 'electro', 'anemo', 'dendro', 'cryo', 'geo'].map(e => elIcon(e, 15)).join('') + '</div>' +
-  'Фан-проект. Не связан с HoYoverse. Права на оригинальные материалы принадлежат их правообладателям.<br>' +
-  '<span class="mode-badge ' + (S.mode === 'cloud' ? 'cloud' : 'local') + '"><i></i>' + (S.mode === 'cloud' ? 'Облако Firestore' : 'Локальный режим') + '</span></footer>';
+  'Регина с днем рождения!!!<br>' +
+  '<span class="mode-badge ' + (S.mode === 'cloud' ? 'cloud' : 'local') + '"><i></i>' + (S.mode === 'cloud' ? 'Облако Firestore' : 'ДР Регины') + '</span></footer>';
 
 /* ---------------- Рендер: вход ---------------- */
 function renderShell() {
@@ -1028,7 +1028,7 @@ function wishHTML() {
         : 'Стандартная молитва: 5★ — 0,6%, гарант 90, софт-пити с 74-й. Смесь стандартных персонажей и оружия. Пити общее для всех стандартных баннеров.') + '</p>' +
     '<div class="info-stats"><span class="badge info">Пити хранится по типу баннера</span><span class="badge">5★ сбрасывает счётчик 4★</span>' +
     '<button class="btn ghost sm" data-action="rates-open">Шансы и правила</button></div></div>' +
-    (infoExtra || '<div class="info-card panel io-reveal"><h3>✦ Совет путешественнику</h3><p>Копите 10 встреч для молитвы ×10 — так быстрее строится пити. Кристаллы истока обмениваются на примогемы 1:1, а примогемы — на встречи по 160. Ежедневный подарок приносит额外的 встречи!</p><div class="info-stats"><button class="btn ghost sm" data-action="nav" data-page="gift">К ежедневному подарку</button><button class="btn ghost sm" data-action="donate">Обмен валют</button></div></div>') +
+    (infoExtra || '<div class="info-card panel io-reveal"><h3>✦ Совет Долбаебу</h3><p>Крутите сразу по 10 и мозги не ебите. Кристаллы истока обмениваются на примогемы 1:1, а примогемы — на встречи по 160. Есть ежедневка!(просто так)</p><div class="info-stats"><button class="btn ghost sm" data-action="nav" data-page="gift">К ежедневному подарку</button><button class="btn ghost sm" data-action="donate">Обмен валют</button></div></div>') +
     '</section></div>';
 }
 
@@ -1296,13 +1296,13 @@ function historyHTML() {
 function ratesHTML() {
   const b = currentBanner(), t = b ? b.type : 'character';
   const rows = t === 'weapon'
-    ? [['5★ оружие', '0,7% (с софт-пити ~1,85%)'], ['Гарант 5★', '80 молитв, софт-пити с 63-й (+7 п.п.)'], ['Featured 5★', '75%; предначертание: 2 очка → гарант цели'], ['4★', '5,1%, гарант каждые 10, 75% rate-up'], ['3★', '94,3%, пул оружия']]
+    ? [['5★ оружие', '0,7% (с софт-пити ~1,85%)'], ['Гарант 5★', '80 молитв, софт-пити с 63-й (+7 п.п.)'], ['Featured 5★', '75%; предначертание: 2 очка → гарант цели'], ['4★', '5,1%, гарант каждые 10, 75% rate-up'], ['3★', '94,3%, пул хуйни']]
     : t === 'standard'
       ? [['5★', '0,6%, гарант 90, софт-пити с 74-й (+6 п.п.)'], ['Пул 5★', 'стандартные персонажи + оружия'], ['4★', '5,1%, гарант каждые 10'], ['3★', '94,3%, пул оружия']]
       : [['5★ персонаж', '0,6% (с софт-пити ~1,6%)'], ['Гарант 5★', '90 молитв, софт-пити с 74-й (+6 п.п.)'], ['50/50', 'первый 5★ — 50% ивентовый; проигрыш → следующий гарант'], ['4★', '5,1%, гарант каждые 10, 50% rate-up из трёх'], ['3★', '94,3%, пул оружия']];
   return '<div class="modal-head"><div class="modal-title">Шансы и правила — ' + BTYPE[t] + '</div><button class="modal-x" data-action="modal-close">✕</button></div>' +
     '<div class="modal-body"><div class="rates-tbl">' + rows.map(r => '<div class="rr"><b>' + r[0] + '</b><span style="text-align:right">' + r[1] + '</span></div>').join('') + '</div>' +
-    '<p class="hint">5★ сбрасывает счётчик гаранта 4★. Пити и гаранты хранятся отдельно по каждому типу баннера и переносятся между баннерами одного типа. Вся история записывается в базу.</p></div>';
+    '<p class="hint">5★ сбрасывает счётчик гаранта 4★. Пити и гаранты хранятся отдельно по каждому типу баннера и переносятся между баннерами одного типа. Кто прочитал тот лох.</p></div>';
 }
 function openUserDetail(id) {
   S.ui.udUid = id; S.ui.udTab = 'inv'; S.ui.udLimit = 20;
