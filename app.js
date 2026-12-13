@@ -1,5 +1,5 @@
 /* ============================================================================
-   Симулятор молитв Genshin Impact — фан-проект. Не связан с HoYoverse.
+   Симулятор додепа Genshin Impact — фан-проект. Не связан с HoYoverse.
    Vanilla JS SPA: гача-движок, катсцены, WebAudio, профиль, подарок, админка.
    ============================================================================ */
 'use strict';
@@ -863,10 +863,10 @@ function renderHeader() {
   const pulse = k => prev[k] !== undefined && prev[k] !== w[k] ? ' pulse' : '';
   const modeBadge = S.mode === 'cloud'
     ? '<span class="mode-badge cloud" title="Данные синхронизируются через Firebase Firestore в реальном времени"><i></i>Облако Firestore</span>'
-    : '<span class="mode-badge local" title="Firebase не настроен или недоступен. Данные хранятся в localStorage этого браузера."><i></i>Локальный режим</span>';
+    : '<span class="mode-badge local" title="Firebase не настроен или недоступен. Данные хранятся в localStorage этого браузера."><i></i>ДР Регины</span>';
   $('#hdr').innerHTML =
     '<div class="hdr-in">' +
-    '<div class="hdr-left"><span class="logo"><span class="lg-star">✦</span><span class="lt">Симулятор молитв</span></span>' + modeBadge + '</div>' +
+    '<div class="hdr-left"><span class="logo"><span class="lg-star">✦</span><span class="lt">Симулятор додепа</span></span>' + modeBadge + '</div>' +
     '<nav class="hdr-nav">' +
     navBtn('wish', 'Молитвы') + navBtn('gift', 'Подарок', giftReady) + navBtn('profile', 'Профиль') +
     (isAdmin() ? navBtn('admin', 'Админ') : '') +
@@ -899,7 +899,7 @@ function renderShell() {
     const reg = S.ui.authMode === 'register';
     app.innerHTML =
       '<div class="login-wrap"><div class="login-card parch"><i class="orn o-tl"></i><i class="orn o-tr"></i><i class="orn o-bl"></i><i class="orn o-br"></i>' +
-      '<span class="login-logo">✦</span><h1>Симулятор молитв</h1><div class="login-sub">' + (reg ? 'Создайте аккаунт путешественника' : 'Тейват ждёт ваших желаний') + '</div>' +
+      '<span class="login-logo">✦</span><h1>Симулятор додепа</h1><div class="login-sub">' + (reg ? 'Создайте аккаунт путешественника' : 'Тейват ждёт ваших желаний') + '</div>' +
       '<div class="login-els">' + ['pyro', 'hydro', 'electro', 'anemo', 'dendro', 'cryo', 'geo'].map(e => elIcon(e, 22)).join('') + '</div>' +
       '<form class="auth-form" id="' + (reg ? 'reg-form' : 'login-form') + '">' +
       '<div class="field"><label for="au-login">Логин</label><input id="au-login" autocomplete="username" maxlength="16" placeholder="Например, traveler"></div>' +
@@ -1247,8 +1247,7 @@ function donateHTML() {
         (p.bonus ? '<span class="pack-bonus">+' + fmt(p.bonus) + ' бонусом</span>' : '<span class="pack-bonus" style="opacity:.55">без бонуса</span>') +
         '<span style="font-size:11px;color:var(--pink-ink2)">' + (used ? 'итого ' + fmt(p.base + p.bonus) : 'первая: ' + fmt(p.base * 2 + p.bonus)) + '</span>' +
         '<span class="pack-price">' + fmt(p.price) + ' ₽</span></button>';
-    }).join('') + '</div>' +
-    '<div class="don-note">Это фан-симулятор: реальной оплаты нет. Клик по паку мгновенно начисляет кристаллы и записывает «покупку» в журнал (виден администратору).</div>';
+    }).join('') + '</div>'
   } else {
     const e = S.ui.ex;
     body = '<div class="ex-grid">' +

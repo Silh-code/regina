@@ -25,12 +25,12 @@
    ============================================================================ */
 
 const FIREBASE_CONFIG = {
-  apiKey: "",            // ← ВСТАВЬТЕ СВОЙ firebaseConfig СЮДА
-  authDomain: "",        //   например: "my-wish-sim.firebaseapp.com"
-  projectId: "",         //   например: "my-wish-sim"
-  storageBucket: "",
-  messagingSenderId: "",
-  appId: ""
+  apiKey: "AIzaSyDO8kr20dwzg7teNZD5_xZi-DOi3Gxj_yI",            // ← ВСТАВЬТЕ СВОЙ firebaseConfig СЮДА
+  authDomain: "regina-76ee8.firebaseapp.com",        //   например: "my-wish-sim.firebaseapp.com"
+  projectId: "regina-76ee8",         //   например: "my-wish-sim"
+  storageBucket: "regina-76ee8.firebasestorage.app",
+  messagingSenderId: "740802909129",
+  appId: "1:740802909129:web:8346380c2d1eafb6794e18"
 };
 
 window.DB = (function () {
