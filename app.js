@@ -899,7 +899,7 @@ function renderShell() {
     const reg = S.ui.authMode === 'register';
     app.innerHTML =
       '<div class="login-wrap"><div class="login-card parch"><i class="orn o-tl"></i><i class="orn o-tr"></i><i class="orn o-bl"></i><i class="orn o-br"></i>' +
-      '<span class="login-logo">✦</span><h1>Симулятор додепа</h1><div class="login-sub">' + (reg ? 'Создайте аккаунт путешественника' : 'Тейват ждёт ваших желаний') + '</div>' +
+      '<span class="login-logo">✦</span><h1>Симулятор додепа</h1><div class="login-sub">' + (reg ? 'Создайте аккаунт' : 'ДЕНЬГИ МНЕ НА КАРТУ') + '</div>' +
       '<div class="login-els">' + ['pyro', 'hydro', 'electro', 'anemo', 'dendro', 'cryo', 'geo'].map(e => elIcon(e, 22)).join('') + '</div>' +
       '<form class="auth-form" id="' + (reg ? 'reg-form' : 'login-form') + '">' +
       '<div class="field"><label for="au-login">Логин</label><input id="au-login" autocomplete="username" maxlength="16" placeholder="Например, traveler"></div>' +
@@ -908,8 +908,8 @@ function renderShell() {
       '<div class="err" id="auth-err"></div>' +
       '<button class="btn gold" type="submit" style="width:100%">' + (reg ? 'Создать аккаунт' : 'Войти') + '</button>' +
       '</form>' +
-      '<div class="auth-switch">' + (reg ? 'Уже есть аккаунт? <button data-action="auth-toggle">Войти</button>' : 'Впервые в Тейвате? <button data-action="auth-toggle">Создать аккаунт</button>') + '</div>' +
-      '<div class="login-ver">Фан-проект v1.0 • демо-аккаунт: traveler / 1234</div>' +
+      '<div class="auth-switch">' + (reg ? 'Уже есть аккаунт? <button data-action="auth-toggle">Войти</button>' : 'Впервые в Лудке? <button data-action="auth-toggle">Создать аккаунт</button>') + '</div>' +
+      '<div class="login-ver">Приурочен к событию 26.12.2026</div>' +
       '</div></div>' + footerHTML();
   } else {
     if (S.ui.page === 'admin' && !isAdmin()) S.ui.page = 'wish';
