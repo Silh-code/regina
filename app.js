@@ -392,12 +392,12 @@ const myPulls = () => S.data.pulls.filter(p => p.uid === S.session).sort((a, b) 
 
 /* ---------------- Дефолтный контент ---------------- */
 const PACKS = [
-  { id: 'p60', base: 60, bonus: 0, price: 89 },
+  { id: 'p60', base: 60, bonus: 0, price: 99 },
   { id: 'p300', base: 300, bonus: 30, price: 449 },
   { id: 'p980', base: 980, bonus: 110, price: 1390 },
   { id: 'p1980', base: 1980, bonus: 260, price: 2790 },
-  { id: 'p3280', base: 3280, bonus: 600, price: 4590 },
-  { id: 'p6480', base: 6480, bonus: 1600, price: 8990 }
+  { id: 'p3280', base: 3280, bonus: 600, price: 4690 },
+  { id: 'p6480', base: 6480, bonus: 1600, price: 9490 }
 ];
 const GIFT_REWARDS = [
   { t: 'primo', n: 60 }, { t: 'fate', n: 1 }, { t: 'primo', n: 80 }, { t: 'fate', n: 1 },
