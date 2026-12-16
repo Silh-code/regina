@@ -50,17 +50,24 @@ window.DB = (function () {
     } catch (e) { return null; }
   }
   function write() {
-    try { localStorage.setItem(mode === 'cloud' ? MIR : LS, JSON.stringify(cache)); }
-    catch (e) { if (api.onwarn) api.onwarn('Локальное хранилище переполнено — удалите старые данные.'); }
-  }
-  function mirror() { if (mirrorT) return; mirrorT = setTimeout(() => { mirrorT = 0; write(); }, 800); }
-  function emit() {
-    if (scheduled) return; scheduled = true;
-    setTimeout(() => {
-      scheduled = false;
-      const snap = {}; for (const c of COLS) snap[c] = cache[c].slice();
-      for (const f of subs) { try { f(snap, mode); } catch (e) { console.warn(e); } }
-    }, 0);
+    const key = mode === 'cloud' ? MIR : LS;
+    try {
+      localStorage.setItem(key, JSON.stringify(cache));
+    } catch (e) {
+      // Квота: в облачном режиме зеркалим облегчённую копию без картинок
+      if (mode === 'cloud') {
+        try {
+          const light = JSON.parse(JSON.stringify(cache));
+          const strip = o => { if (o && typeof o.image === 'string' && o.image.startsWith('data:')) o.image = ''; };
+          light.items.forEach(strip);
+          light.banners.forEach(strip);
+          light.users.forEach(u => { if (typeof u.avatar === 'string' && u.avatar.startsWith('data:')) u.avatar = ''; });
+          localStorage.setItem(key, JSON.stringify(light));
+          return;
+        } catch (e2) { /* всё равно не влезло — пропускаем */ }
+      }
+      if (api.onwarn) api.onwarn('Локальная резервная копия не обновлена: хранилище браузера переполнено. Облако работает нормально.');
+    }
   }
   function clean(o) { return JSON.parse(JSON.stringify(o)); } // Firestore не принимает undefined
 
@@ -93,7 +100,7 @@ window.DB = (function () {
   function local() {
     unsubs.forEach(u => { try { u(); } catch (e) {} });
     unsubs = []; fdb = null; fsm = null;
-    cache = read(LS) || read(MIR) || blank();
+    cache = read(MIR) || read(LS) || blank();
     mode = 'local';
     window.addEventListener('storage', e => {
       if (e.key === LS) { const d = read(LS); if (d) { cache = d; emit(); } }
