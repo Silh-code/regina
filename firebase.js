@@ -69,6 +69,15 @@ window.DB = (function () {
       if (api.onwarn) api.onwarn('Локальная резервная копия не обновлена: хранилище браузера переполнено. Облако работает нормально.');
     }
   }
+  function mirror() { if (mirrorT) return; mirrorT = setTimeout(() => { mirrorT = 0; write(); }, 800); }
+  function emit() {
+    if (scheduled) return; scheduled = true;
+    setTimeout(() => {
+      scheduled = false;
+      const snap = {}; for (const c of COLS) snap[c] = cache[c].slice();
+      for (const f of subs) { try { f(snap, mode); } catch (e) { console.warn(e); } }
+    }, 0);
+  }
   function clean(o) { return JSON.parse(JSON.stringify(o)); } // Firestore не принимает undefined
 
   async function cloud() {
